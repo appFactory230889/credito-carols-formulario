@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solicitud de crédito · Distribuidora Carol's</title>
+<style>
+  :root { --azul:#1F4E79; --borde:#c9d6e3; --error:#b00020; --fondo:#f5f8fb; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; background:var(--fondo); color:#1d2733; }
+  main { max-width:640px; margin:0 auto; padding:20px 16px 48px; }
+  h1 { color:var(--azul); font-size:1.45rem; margin:8px 0 4px; }
+  .sub { color:#556; margin:0 0 18px; font-size:.95rem; }
+  fieldset { border:1px solid var(--borde); border-radius:10px; background:#fff; margin:0 0 16px; padding:14px 14px 6px; }
+  legend { font-weight:700; color:var(--azul); padding:0 6px; }
+  label { display:block; font-weight:600; font-size:.92rem; margin:0 0 4px; }
+  .campo { margin-bottom:12px; }
+  input[type=text], input[type=email], input[type=tel], select { width:100%; padding:11px 12px; font-size:1rem; border:1px solid var(--borde); border-radius:8px; background:#fff; }
+  input:focus, select:focus { outline:2px solid #7aa7d6; border-color:#7aa7d6; }
+  .fila { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  @media (max-width:520px){ .fila { grid-template-columns:1fr; } }
+  .ayuda { font-size:.82rem; color:#667; margin-top:3px; }
+  .err { font-size:.84rem; color:var(--error); margin-top:3px; min-height:0; }
+  .invalido { border-color:var(--error) !important; }
+  .check { display:flex; gap:10px; align-items:flex-start; margin-bottom:12px; font-weight:400; }
+  .check input { width:20px; height:20px; margin-top:2px; flex:none; }
+  .aviso { font-size:.86rem; background:#eef4fa; border-left:4px solid var(--azul); padding:10px 12px; border-radius:6px; margin-bottom:12px; }
+  .aviso p { margin:0 0 6px; }
+  .preview { display:block; max-width:180px; max-height:120px; margin-top:6px; border-radius:6px; border:1px solid var(--borde); }
+  button { width:100%; padding:14px; font-size:1.05rem; font-weight:700; color:#fff; background:var(--azul); border:0; border-radius:10px; cursor:pointer; }
+  button:disabled { opacity:.6; cursor:wait; }
+  #estado { margin-top:12px; font-size:.95rem; }
+  #exito { display:none; background:#fff; border:1px solid var(--borde); border-radius:10px; padding:18px; }
+  #exito h2 { color:var(--azul); margin-top:0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Solicitud de crédito</h1>
+  <p class="sub">Distribuidora Carol's · Santa Ana. Complete sus datos. Después recibirá el contrato por correo y un código por WhatsApp.</p>
+
+  <form id="form" novalidate>
+    <fieldset>
+      <legend>Sus datos</legend>
+      <div class="campo"><label for="nombre_completo">Nombre completo (como en su DUI)</label>
+        <input type="text" id="nombre_completo" name="nombre_completo" autocomplete="name" required><div class="err"></div></div>
+      <div class="fila">
+        <div class="campo"><label for="dui">Número de DUI</label>
+          <input type="text" id="dui" name="dui" inputmode="numeric" placeholder="00000000-0" maxlength="10" required><div class="err"></div></div>
+        <div class="campo"><label for="telefono">Teléfono (WhatsApp)</label>
+          <input type="tel" id="telefono" name="telefono" inputmode="tel" placeholder="7000-0000" autocomplete="tel" required><div class="err"></div></div>
+      </div>
+      <div class="campo"><label for="correo">Correo electrónico</label>
+        <input type="email" id="correo" name="correo" autocomplete="email" required>
+        <div class="ayuda">A este correo le enviaremos el contrato. Debe devolverlo desde este mismo correo.</div><div class="err"></div></div>
+      <div class="campo"><label for="direccion">Dirección (colonia, calle, número de casa, punto de referencia)</label>
+        <input type="text" id="direccion" name="direccion" autocomplete="street-address" required><div class="err"></div></div>
+      <div class="fila">
+        <div class="campo"><label for="municipio">Municipio</label>
+          <input type="text" id="municipio" name="municipio" required><div class="err"></div></div>
+        <div class="campo"><label for="departamento">Departamento</label>
+          <select id="departamento" name="departamento" required><option value="">Elija…</option></select><div class="err"></div></div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Fotos de su DUI</legend>
+      <div class="ayuda" style="margin-bottom:10px">Foto clara, completa y sin reflejos. Se guardan de forma privada y solo se usan para verificar su identidad.</div>
+      <div class="fila">
+        <div class="campo"><label for="dui_frente">DUI: frente</label>
+          <input type="file" id="dui_frente" name="dui_frente" accept="image/*" required><img class="preview" hidden alt=""><div class="err"></div></div>
+        <div class="campo"><label for="dui_reverso">DUI: reverso</label>
+          <input type="file" id="dui_reverso" name="dui_reverso" accept="image/*" required><img class="preview" hidden alt=""><div class="err"></div></div>
+      </div>
+      <div class="campo"><label for="comprobante_domicilio">Comprobante de domicilio (opcional: recibo de luz, agua o teléfono)</label>
+        <input type="file" id="comprobante_domicilio" name="comprobante_domicilio" accept="image/*"><img class="preview" hidden alt=""><div class="err"></div></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Dos referencias personales</legend>
+      <div class="ayuda" style="margin-bottom:10px">Personas que la conozcan y no vivan con usted. Solo las contactaremos para confirmar que la conocen. Nunca les cobraremos ni les hablaremos de su cuenta.</div>
+      <div id="refs"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Privacidad y declaración</legend>
+      <div class="aviso">
+        <p><b>Aviso de privacidad.</b> Responsable: Distribuidora Carol's (Samuel Josué Ronquillo López), Santa Ana.</p>
+        <p><b>Para qué usamos sus datos:</b> verificar su identidad, prevenir fraudes, evaluar y administrar su crédito, entregar sus pedidos, enviarle estados de cuenta y cobrar el saldo por vías legales.</p>
+        <p><b>No</b> vendemos ni publicamos sus datos. Solo los compartimos con la empresa de envíos (nombre, teléfono y dirección), con un abogado si hay que cobrar y con autoridades si la ley lo exige.</p>
+        <p>Puede pedir acceso, corrección, eliminación u oposición (derechos ARCO-POL) escribiendo a sronquillo@appfactorysv.com o al WhatsApp 7541-5664; respondemos en un máximo de 20 días hábiles (Ley para la Protección de Datos Personales). El detalle completo está en el consentimiento que recibirá por correo.</p>
+      </div>
+      <label class="check"><input type="checkbox" id="consentimiento_datos" name="consentimiento_datos">
+        <span>Acepto que Distribuidora Carol's trate mis datos y las fotos de mi DUI para las finalidades indicadas.</span></label><div class="err"></div>
+      <label class="check"><input type="checkbox" id="declaracion_veracidad" name="declaracion_veracidad">
+        <span>Declaro que mis datos y documentos son verdaderos y propios, y que mis referencias aceptaron ser contactadas.</span></label><div class="err"></div>
+      <label class="check"><input type="checkbox" id="acepta_publicidad" name="acepta_publicidad">
+        <span>(Opcional) Quiero recibir ofertas y novedades por WhatsApp o correo.</span></label>
+    </fieldset>
+
+    <button type="submit" id="enviar">Enviar solicitud</button>
+    <div id="estado" role="status" aria-live="polite"></div>
+  </form>
+
+  <div id="exito" role="status">
+    <h2>¡Solicitud recibida!</h2>
+    <p>Gracias. Estos son los siguientes pasos:</p>
+    <ol>
+      <li>Revisaremos sus datos.</li>
+      <li>Le enviaremos por correo el contrato en PDF y el pagaré para imprimir.</li>
+      <li>Por WhatsApp le llegará un código de confirmación. Responda <b>ACEPTO</b> seguido del código.</li>
+      <li>Imprima el pagaré, fírmelo a mano y envíenos el original. Su crédito se activa cuando lo recibamos.</li>
+    </ol>
+    <p>Número de solicitud: <b id="folio"></b></p>
+  </div>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
