@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Administración · Créditos Carol's</title>
+<style>
+  :root { --negro:#1a1a1a; --rosa:#A8467A; --rosa-claro:#E9ABC9; --borde:#e6cfdc; --fondo:#fdf7fa; --verde:#1e7d45; --rojo:#b00020; --gris:#667; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; background:var(--fondo); color:#1d2733; }
+  header { background:#fff; border-bottom:3px solid var(--rosa-claro); padding:10px 16px; display:flex; align-items:center; gap:14px; }
+  header img { height:44px; }
+  header h1 { font-size:1.1rem; margin:0; flex:1; }
+  header .usuario { font-size:.85rem; color:var(--gris); }
+  main { max-width:1100px; margin:0 auto; padding:16px; }
+  .tarjeta { background:#fff; border:1px solid var(--borde); border-radius:10px; padding:16px; }
+  #login { max-width:380px; margin:40px auto; }
+  label { display:block; font-weight:600; font-size:.9rem; margin:10px 0 4px; }
+  input, select, textarea { width:100%; padding:10px 11px; font-size:1rem; border:1px solid var(--borde); border-radius:8px; font-family:inherit; }
+  button { padding:10px 14px; font-size:.95rem; font-weight:700; border:0; border-radius:8px; cursor:pointer; background:var(--negro); color:#fff; }
+  button.sec { background:#fff; color:var(--negro); border:1px solid var(--borde); }
+  button.ok { background:var(--verde); } button.mal { background:var(--rojo); }
+  button:disabled { opacity:.55; cursor:wait; }
+  .err { color:var(--rojo); font-size:.9rem; margin-top:8px; min-height:1em; }
+  .rejilla { display:grid; grid-template-columns:320px 1fr; gap:16px; align-items:start; }
+  @media (max-width:820px) { .rejilla { grid-template-columns:1fr; } }
+  .filtros { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:10px; }
+  .filtros button { padding:6px 10px; font-size:.82rem; }
+  .filtros button.activo { background:var(--rosa); color:#fff; border-color:var(--rosa); }
+  #lista { list-style:none; margin:0; padding:0; max-height:75vh; overflow:auto; }
+  #lista li { padding:10px; border-bottom:1px solid var(--borde); cursor:pointer; border-radius:6px; }
+  #lista li:hover { background:#fbeef4; } #lista li.sel { background:#f6dce8; }
+  #lista .n { font-weight:700; } #lista .m { font-size:.82rem; color:var(--gris); }
+  .chip { display:inline-block; font-size:.72rem; font-weight:700; padding:2px 8px; border-radius:20px; text-transform:uppercase; }
+  .chip.pendiente { background:#fff1c2; color:#7a5b00; } .chip.aprobada { background:#d8f3e3; color:var(--verde); }
+  .chip.rechazada { background:#fbd9de; color:var(--rojo); }
+  dl { display:grid; grid-template-columns:150px 1fr; gap:6px 12px; margin:0 0 14px; }
+  dt { color:var(--gris); font-size:.88rem; } dd { margin:0; font-weight:600; overflow-wrap:anywhere; }
+  .fotos { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:12px; margin:10px 0 16px; }
+  .fotos figure { margin:0; } .fotos img { width:100%; border:1px solid var(--borde); border-radius:8px; cursor:zoom-in; background:#f3f3f3; }
+  .fotos figcaption { font-size:.82rem; color:var(--gris); display:flex; justify-content:space-between; align-items:center; margin-top:4px; }
+  .fotos a { color:var(--rosa); font-weight:600; }
+  .acciones { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; }
+  .fila { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  h2 { margin:0 0 10px; font-size:1.15rem; } h3 { margin:18px 0 6px; font-size:1rem; color:var(--rosa); }
+  .vacio { color:var(--gris); text-align:center; padding:30px 10px; }
+  #visor { position:fixed; inset:0; background:rgba(0,0,0,.85); display:none; align-items:center; justify-content:center; z-index:9; cursor:zoom-out; }
+  #visor img { max-width:96vw; max-height:94vh; }
+  .aviso { font-size:.82rem; color:var(--gris); margin-top:14px; }
+</style>
+</head>
+<body>
+<header>
+  <img src="logo.jpg" alt="Carol's">
+  <h1>Solicitudes de crédito</h1>
+  <span class="usuario" id="usuario"></span>
+  <button class="sec" id="salir" hidden>Salir</button>
+</header>
+
+<main>
+  <section id="login" class="tarjeta" hidden>
+    <h2>Acceso privado</h2>
+    <form id="formLogin">
+      <label for="email">Correo</label>
+      <input id="email" type="email" autocomplete="username" required>
+      <label for="clave">Contraseña</label>
+      <input id="clave" type="password" autocomplete="current-password" required>
+      <div style="margin-top:14px"><button type="submit" id="entrar">Entrar</button></div>
+      <div class="err" id="errLogin" role="alert"></div>
+    </form>
+  </section>
+
+  <section id="panel" hidden>
+    <div class="rejilla">
+      <div class="tarjeta">
+        <div class="filtros" id="filtros">
+          <button class="sec activo" data-f="pendiente">Pendientes</button>
+          <button class="sec" data-f="aprobada">Aprobadas</button>
+          <button class="sec" data-f="rechazada">Rechazadas</button>
+          <button class="sec" data-f="todas">Todas</button>
+        </div>
+        <input id="buscar" type="search" placeholder="Buscar por nombre, DUI o teléfono">
+        <ul id="lista"></ul>
+      </div>
+      <div class="tarjeta" id="detalle"><div class="vacio">Elija una solicitud de la lista.</div></div>
+    </div>
+    <p class="aviso">Datos personales protegidos por la Ley para la Protección de Datos Personales. No descargue fotos del DUI en equipos compartidos ni las reenvíe por chats. Cierre sesión al terminar.</p>
+  </section>
+</main>
+
+<div id="visor" role="dialog" aria-label="Foto ampliada"><img alt=""></div>
+<script type="module" src="admin.js"></script>
+</body>
+</html>
