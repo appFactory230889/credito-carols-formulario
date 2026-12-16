@@ -47,7 +47,7 @@ export function validarSolicitud(f) {
     direccion: String(f.direccion || "").trim(),
     municipio: String(f.municipio || "").trim(),
     departamento: f.departamento || "",
-    referencias: [1, 2].map((i) => ({
+    referencias: [1].map((i) => ({
       nombre: String(f[`ref${i}_nombre`] || "").trim(),
       telefono: normalizarTelefono(f[`ref${i}_telefono`]),
       relacion: String(f[`ref${i}_relacion`] || "").trim(),
@@ -70,7 +70,6 @@ export function validarSolicitud(f) {
     else if (r.telefono === datos.telefono) e[`ref${n}_telefono`] = "Debe ser distinto de su propio teléfono.";
     if (!textoValido(r.relacion, 3, 60)) e[`ref${n}_relacion`] = "¿De dónde la conoce? (amiga, vecina, familiar…)";
   });
-  if (datos.referencias[0].telefono && datos.referencias[0].telefono === datos.referencias[1].telefono) e.ref2_telefono = "Las dos referencias deben tener teléfonos distintos.";
   if (!datos.consentimiento_datos) e.consentimiento_datos = "Necesitamos su consentimiento para tratar sus datos.";
   if (!datos.declaracion_veracidad) e.declaracion_veracidad = "Debe confirmar que sus datos son verdaderos.";
   return { datos, errores: e };

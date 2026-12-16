@@ -19,9 +19,9 @@ for (const d of DEPARTAMENTOS) sel.add(new Option(d, d));
 
 // Referencias
 const refs = document.getElementById("refs");
-for (const i of [1, 2]) {
+for (const i of [1]) {
   refs.insertAdjacentHTML("beforeend", `
-    <div class="campo"><label for="ref${i}_nombre">Referencia ${i}: nombre completo</label>
+    <div class="campo"><label for="ref${i}_nombre">Nombre completo</label>
       <input type="text" id="ref${i}_nombre" name="ref${i}_nombre"><div class="err"></div></div>
     <div class="fila">
       <div class="campo"><label for="ref${i}_telefono">Teléfono</label>
@@ -33,7 +33,7 @@ for (const i of [1, 2]) {
 
 // Formato al salir del campo
 document.getElementById("dui").addEventListener("blur", (e) => { e.target.value = normalizarDui(e.target.value); });
-for (const id of ["telefono", "ref1_telefono", "ref2_telefono"]) {
+for (const id of ["telefono", "ref1_telefono"]) {
   document.getElementById(id).addEventListener("blur", (e) => { e.target.value = normalizarTelefono(e.target.value); });
 }
 
