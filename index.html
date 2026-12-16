@@ -5,18 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Solicitud de crédito · Distribuidora Carol's</title>
 <style>
-  :root { --azul:#1F4E79; --borde:#c9d6e3; --error:#b00020; --fondo:#f5f8fb; }
+  :root { --azul:#1a1a1a; --rosa:#A8467A; --rosa-claro:#E9ABC9; --borde:#e6cfdc; --error:#b00020; --fondo:#fdf7fa; }
   * { box-sizing:border-box; }
   body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif; background:var(--fondo); color:#1d2733; }
   main { max-width:640px; margin:0 auto; padding:20px 16px 48px; }
-  h1 { color:var(--azul); font-size:1.45rem; margin:8px 0 4px; }
-  .sub { color:#556; margin:0 0 18px; font-size:.95rem; }
+  .marca { text-align:center; background:#fff; margin:-20px -16px 16px; padding:14px 16px 10px; border-bottom:3px solid var(--rosa-claro); }
+  .marca img { width:min(260px, 70vw); height:auto; display:inline-block; }
+  h1 { color:var(--azul); font-size:1.45rem; margin:8px 0 4px; text-align:center; }
+  .sub { color:#556; margin:0 0 18px; font-size:.95rem; text-align:center; }
   fieldset { border:1px solid var(--borde); border-radius:10px; background:#fff; margin:0 0 16px; padding:14px 14px 6px; }
-  legend { font-weight:700; color:var(--azul); padding:0 6px; }
+  legend { font-weight:700; color:var(--rosa); padding:0 6px; }
   label { display:block; font-weight:600; font-size:.92rem; margin:0 0 4px; }
   .campo { margin-bottom:12px; }
   input[type=text], input[type=email], input[type=tel], select { width:100%; padding:11px 12px; font-size:1rem; border:1px solid var(--borde); border-radius:8px; background:#fff; }
-  input:focus, select:focus { outline:2px solid #7aa7d6; border-color:#7aa7d6; }
+  input:focus, select:focus { outline:2px solid var(--rosa-claro); border-color:var(--rosa); }
   .fila { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
   @media (max-width:520px){ .fila { grid-template-columns:1fr; } }
   .ayuda { font-size:.82rem; color:#667; margin-top:3px; }
@@ -24,18 +26,19 @@
   .invalido { border-color:var(--error) !important; }
   .check { display:flex; gap:10px; align-items:flex-start; margin-bottom:12px; font-weight:400; }
   .check input { width:20px; height:20px; margin-top:2px; flex:none; }
-  .aviso { font-size:.86rem; background:#eef4fa; border-left:4px solid var(--azul); padding:10px 12px; border-radius:6px; margin-bottom:12px; }
+  .aviso { font-size:.86rem; background:#fbeef4; border-left:4px solid var(--rosa); padding:10px 12px; border-radius:6px; margin-bottom:12px; }
   .aviso p { margin:0 0 6px; }
   .preview { display:block; max-width:180px; max-height:120px; margin-top:6px; border-radius:6px; border:1px solid var(--borde); }
   button { width:100%; padding:14px; font-size:1.05rem; font-weight:700; color:#fff; background:var(--azul); border:0; border-radius:10px; cursor:pointer; }
   button:disabled { opacity:.6; cursor:wait; }
   #estado { margin-top:12px; font-size:.95rem; }
   #exito { display:none; background:#fff; border:1px solid var(--borde); border-radius:10px; padding:18px; }
-  #exito h2 { color:var(--azul); margin-top:0; }
+  #exito h2 { color:var(--rosa); margin-top:0; }
 </style>
 </head>
 <body>
 <main>
+  <header class="marca"><img src="logo.jpg" alt="Carol's · Demuestra quien eres" width="640" height="312"></header>
   <h1>Solicitud de crédito</h1>
   <p class="sub">Distribuidora Carol's · Santa Ana. Complete sus datos. Después recibirá el contrato por correo y un código por WhatsApp.</p>
 
