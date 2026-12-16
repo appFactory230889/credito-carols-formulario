@@ -27,6 +27,13 @@ export function telefonoValido(v) {
   return /^[267]\d{3}-\d{4}$/.test(normalizarTelefono(v));
 }
 
+// Explica por qué un teléfono no es válido.
+export function mensajeTelefono(v) {
+  const d = String(v || "").replace(/\D/g, "");
+  if (d.length !== 8) return "Debe tener 8 dígitos (sin el 503).";
+  return "Debe ser un número de El Salvador: los fijos empiezan con 2 y los celulares con 6 o 7.";
+}
+
 export function correoValido(v) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(v || "").trim());
 }
@@ -57,7 +64,7 @@ export function validarSolicitud(f) {
   };
   if (!textoValido(datos.nombre_completo, 5, 120) || datos.nombre_completo.split(" ").length < 2) e.nombre_completo = "Escriba su nombre completo, como aparece en su DUI.";
   if (!duiValido(datos.dui)) e.dui = "El número de DUI no es válido. Revíselo (formato 00000000-0).";
-  if (!telefonoValido(datos.telefono)) e.telefono = "Escriba un teléfono de 8 dígitos.";
+  if (!telefonoValido(datos.telefono)) e.telefono = mensajeTelefono(datos.telefono);
   if (!correoValido(datos.correo)) e.correo = "Escriba un correo válido.";
   if (!textoValido(datos.direccion, 10, 250)) e.direccion = "Escriba su dirección completa (colonia, calle, número de casa).";
   if (!textoValido(datos.municipio, 3, 80)) e.municipio = "Escriba su municipio.";
@@ -65,7 +72,7 @@ export function validarSolicitud(f) {
   datos.referencias.forEach((r, i) => {
     const n = i + 1;
     if (!textoValido(r.nombre, 5, 120)) e[`ref${n}_nombre`] = "Escriba el nombre de la referencia.";
-    if (!telefonoValido(r.telefono)) e[`ref${n}_telefono`] = "Teléfono de 8 dígitos.";
+    if (!telefonoValido(r.telefono)) e[`ref${n}_telefono`] = mensajeTelefono(r.telefono);
     else if (r.telefono === datos.telefono) e[`ref${n}_telefono`] = "Debe ser distinto de su propio teléfono.";
     if (!textoValido(r.relacion, 3, 60)) e[`ref${n}_relacion`] = "¿De dónde la conoce? (amiga, vecina, familiar…)";
   });
