@@ -74,7 +74,7 @@ function mostrarErrores(errores) {
 form.addEventListener("submit", async (ev) => {
   ev.preventDefault();
   const valores = Object.fromEntries(new FormData(form).entries());
-  for (const c of ["consentimiento_datos", "declaracion_veracidad", "acepta_publicidad"]) valores[c] = document.getElementById(c).checked;
+  for (const c of ["consentimiento_datos", "declaracion_veracidad"]) valores[c] = document.getElementById(c).checked;
   const { datos, errores } = validarSolicitud(valores);
   const frente = document.getElementById("dui_frente").files[0];
   const reverso = document.getElementById("dui_reverso").files[0];

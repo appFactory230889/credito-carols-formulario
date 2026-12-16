@@ -54,7 +54,6 @@ export function validarSolicitud(f) {
     })),
     consentimiento_datos: !!f.consentimiento_datos,
     declaracion_veracidad: !!f.declaracion_veracidad,
-    acepta_publicidad: !!f.acepta_publicidad,
   };
   if (!textoValido(datos.nombre_completo, 5, 120) || datos.nombre_completo.split(" ").length < 2) e.nombre_completo = "Escriba su nombre completo, como aparece en su DUI.";
   if (!duiValido(datos.dui)) e.dui = "El número de DUI no es válido. Revíselo (formato 00000000-0).";
